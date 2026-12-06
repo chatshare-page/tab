@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="_未命名的渐变_51" data-name="未命名的渐变 51" x1="80" y1=".63" x2="80" y2="160.63" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b88fb"/>
+      <stop offset="1" stop-color="#024fb3"/>
+    </linearGradient>
+  </defs>
+  <path d="M0,0v160h160V0H0ZM114.09,125.08h-18.78v-38.66h-30.62v38.66h-18.78V33.65h18.78v35.13h30.62v-35.13h18.78v91.43Z" style="fill: url(#_未命名的渐变_51);"/>
+  <polygon points="95.31 68.78 64.69 68.78 64.69 33.65 45.91 33.65 45.91 125.08 64.69 125.08 64.69 86.42 95.31 86.42 95.31 125.08 114.09 125.08 114.09 33.65 95.31 33.65 95.31 68.78" style="fill: #fff;"/>
+</svg>

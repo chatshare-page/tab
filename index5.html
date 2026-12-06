@@ -1,0 +1,2193 @@
+<!doctype html>
+<html data-overlayscrollbars-initialize lang="zh" data-theme-default="system" data-theme-preference="system" data-theme-switchable="true" data-scrollbar-auto-hide="true">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHATSHARE 随记 - 思绪流转，落笔成章</title>
+
+    <!-- 主题模式引导脚本：一定要在样式加载前预先给 <html> 加 dark 类，避免白闪 -->
+    <script>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var defaultMode = root.getAttribute("data-theme-default") || "system";
+          var switchable = root.getAttribute("data-theme-switchable") !== "false";
+          var storageKey = "go-halo-theme-mode";
+          var modes = ["system", "light", "dark"];
+          var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+          var labels = {
+            system: "跟随系统",
+            light: "亮色",
+            dark: "暗色",
+          };
+          function isValidMode(mode) {
+            return mode === "system" || mode === "light" || mode === "dark";
+          }
+          function resolveMode() {
+            if (switchable) {
+              try {
+                var savedMode = window.localStorage.getItem(storageKey);
+                if (isValidMode(savedMode)) {
+                  return savedMode;
+                }
+              } catch (e) {}
+            }
+            return isValidMode(defaultMode) ? defaultMode : "system";
+          }
+          function apply(mode) {
+            var isDark = mode === "dark" || (mode === "system" && !!(mq && mq.matches));
+            root.setAttribute("data-theme-preference", mode);
+            root.setAttribute("data-color-mode", isDark ? "dark" : "light");
+            if (isDark) {
+              root.classList.add("dark");
+            } else {
+              root.classList.remove("dark");
+            }
+          }
+          function updateButtons(mode) {
+            var buttons = document.querySelectorAll("[data-theme-toggle]");
+            buttons.forEach(function (button) {
+              button.setAttribute("data-theme-mode", mode);
+              button.setAttribute("aria-label", "切换主题，当前：" + labels[mode]);
+              button.setAttribute("title", "切换主题，当前：" + labels[mode]);
+            });
+          }
+          function setMode(mode) {
+            if (!switchable) {
+              apply(resolveMode());
+              return;
+            }
+            if (!isValidMode(mode)) mode = "system";
+            try {
+              window.localStorage.setItem(storageKey, mode);
+            } catch (e) {}
+            apply(mode);
+            updateButtons(mode);
+          }
+          function cycleMode() {
+            if (!switchable) return;
+            var currentMode = root.getAttribute("data-theme-preference") || resolveMode();
+            var currentIndex = modes.indexOf(currentMode);
+            var nextMode = modes[(currentIndex + 1) % modes.length];
+            setMode(nextMode);
+          }
+          window.__haloTheme = {
+            setMode: setMode,
+            cycleMode: cycleMode,
+            syncButtons: function () {
+              updateButtons(root.getAttribute("data-theme-preference") || resolveMode());
+            },
+          };
+          var initialMode = resolveMode();
+          apply(initialMode);
+          document.addEventListener("DOMContentLoaded", function () {
+            updateButtons(root.getAttribute("data-theme-preference") || initialMode);
+          });
+          if (mq) {
+            var handler = function () {
+              if ((root.getAttribute("data-theme-preference") || initialMode) === "system") {
+                apply("system");
+                updateButtons("system");
+              }
+            };
+            if (mq.addEventListener) mq.addEventListener("change", handler);
+            else if (mq.addListener) mq.addListener(handler);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="static/css/main.css">
+    <script src="static/js/main.iife.js" defer></script>
+  <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?fc03547b60f47d5edcab7219d1d020a2";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<meta name="generator" content="Halo 2.27.3"><!-- plugin-comment-widget start -->
+<link rel="modulepreload" href="/plugins/PluginCommentWidget/assets/static/comment-widget.js?version=3.2.2">
+<link rel="stylesheet" href="static/css/index-3.2.2.css">
+<!-- plugin-comment-widget end -->
+<link rel="canonical" href="https://blog.gotab.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="&#40664;&#35748;&#26631;&#39064;">
+<meta property="og:description" content="&#19987;&#27880;&#20110;&#23454;&#29992;&#24037;&#20855;&#12289;&#23398;&#20064;&#36164;&#26009;&#19982;&#39640;&#25928;&#36164;&#28304;&#30340;&#20998;&#20139;&#24179;&#21488;&#65292;&#20026;&#24744;&#25552;&#20379;&#20016;&#23500;&#22810;&#26679;&#30340;&#20248;&#36136;&#20869;&#23481;&#21644;&#20813;&#36153;&#36164;&#28304;&#65292;&#21161;&#21147;&#24744;&#30340;&#23398;&#20064;&#19982;&#24037;&#20316;&#26356;&#19978;&#19968;&#23618;&#27004;&#12290;">
+<meta property="og:image" content="https://blog.gotab.cn/upload/xunxi_new.png">
+<meta property="og:url" content="https://blog.gotab.cn/">
+<meta property="og:author" content="CHATSHARE &#38543;&#35760;">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.gotab.cn/"
+  },
+  "headline": "\u9ED8\u8BA4\u6807\u9898",
+  "description": "\u4E13\u6CE8\u4E8E\u5B9E\u7528\u5DE5\u5177\u3001\u5B66\u4E60\u8D44\u6599\u4E0E\u9AD8\u6548\u8D44\u6E90\u7684\u5206\u4EAB\u5E73\u53F0\uFF0C\u4E3A\u60A8\u63D0\u4F9B\u4E30\u5BCC\u591A\u6837\u7684\u4F18\u8D28\u5185\u5BB9\u548C\u514D\u8D39\u8D44\u6E90\uFF0C\u52A9\u529B\u60A8\u7684\u5B66\u4E60\u4E0E\u5DE5\u4F5C\u66F4\u4E0A\u4E00\u5C42\u697C\u3002",
+  "author": {
+    "@type": "Person",
+    "name": "CHATSHARE \u968F\u8BB0"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "CHATSHARE \u968F\u8BB0",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.gotab.cn/upload/xunxi_new.png"
+    }
+  },
+  "image": "https://blog.gotab.cn/upload/xunxi_new.png",
+  "url": "https://blog.gotab.cn/",
+  "keywords": "\u8D44\u6E90\u5206\u4EAB, \u5B9E\u7528\u5DE5\u5177, \u5B66\u4E60\u8D44\u6599, \u514D\u8D39\u8D44\u6E90, \u6280\u5DE7\u6559\u7A0B, \u7F51\u7EDC\u8D44\u6E90, \u9AD8\u6548\u5DE5\u5177, \u4F18\u8D28\u5185\u5BB9"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="&#40664;&#35748;&#26631;&#39064;">
+<meta name="twitter:description" content="&#19987;&#27880;&#20110;&#23454;&#29992;&#24037;&#20855;&#12289;&#23398;&#20064;&#36164;&#26009;&#19982;&#39640;&#25928;&#36164;&#28304;&#30340;&#20998;&#20139;&#24179;&#21488;&#65292;&#20026;&#24744;&#25552;&#20379;&#20016;&#23500;&#22810;&#26679;&#30340;&#20248;&#36136;&#20869;&#23481;&#21644;&#20813;&#36153;&#36164;&#28304;&#65292;&#21161;&#21147;&#24744;&#30340;&#23398;&#20064;&#19982;&#24037;&#20316;&#26356;&#19978;&#19968;&#23618;&#27004;&#12290;">
+<meta name="twitter:image" content="https://blog.gotab.cn/upload/xunxi_new.png">
+<!-- plugin-editor-hyperlink-card start -->
+<script src="static/js/index.iife.js"></script>
+<link rel="stylesheet" href="static/css/index-1.9.2.css">
+<!-- plugin-editor-hyperlink-card end -->
+<!-- PluginSearchWidget start -->
+<script src="static/js/search-widget.iife.js" defer></script>
+<link rel="stylesheet" href="static/css/style.css">
+<!-- PluginSearchWidget end -->
+              <meta name="baidu-site-verification" content="codeva-o0w0H5c1SM">
+              <meta name="msvalidate.01" content="D9B1225035111CB4E85781DA11A7466A">
+<link rel="icon" href="/upload/xunxi_new.png">
+<meta name="keywords" content="资源分享, 实用工具, 学习资料, 免费资源, 技巧教程, 网络资源, 高效工具, 优质内容">
+<meta name="description" content="专注于实用工具、学习资料与高效资源的分享平台，为您提供丰富多样的优质内容和免费资源，助力您的学习与工作更上一层楼。">
+</head>
+
+  <body data-overlayscrollbars-initialize class="os-scroll min-full-height flex h-full w-full flex-col">
+    <!-- 网站背景 -->
+    <div id="global-background" class="fixed left-0 top-0 z-[-999] h-full w-full !bg-cover !bg-center !bg-no-repeat" style="background: #F9F8F7;"></div>
+
+    <!-- 头部 -->
+    <header id="header" class="transition-header-property sticky top-0 z-50 flex h-[68px] w-full border-b p-4 duration-300 max-md:h-14 max-md:px-4 max-md:py-2 max-sm:p-3" style="background-color:white;border-color: #e5e7eb;" x-data="{
+        isScrolled: false,
+        isTransparent: $el.getAttribute('data-header-transparent') === 'true',
+        fontColor: $el.getAttribute('data-font-color') || '#ffffff',
+        backgroundHeightType: $el.getAttribute('data-background-height-type') || 'fit',
+        init() {
+            // 监听滚动事件
+            window.addEventListener('scroll', () => {
+                this.isScrolled = window.scrollY > 0;
+            });
+
+            // 初始化状态
+            this.isScrolled = window.scrollY > 0;
+        }
+    }" x-bind:class="
+    isTransparent && backgroundHeightType == 'screen'
+            ? (isScrolled ? '!bg-white !text-black !border-[#e5e7eb]' : '!bg-transparent !border-transparent')
+            : '!bg-white !border-[#e5e7eb]'
+    " data-header-transparent="true" data-font-color="#ffffff" data-background-height-type="fit">
+    <div class="max-container-width mx-auto flex w-full items-center gap-4 *:h-9 max-sm:gap-3" x-bind:style="
+             isTransparent && backgroundHeightType == 'screen'
+                 ? (isScrolled ? '': ('color: ' + fontColor + ' !important;'))
+                 : ''
+         ">
+      <!-- 左侧区域：Logo + 标题 + 搜索（菜单右侧时） -->
+      <div class="flex items-center gap-x-6 gap-y-3 flex-1">
+        <!-- logo + 标题 -->
+        <!doctype html>
+<html>
+  <a class="flex max-w-48 items-center gap-3 text-nowrap font-semibold" href="" aria-label="CHATSHARE 随记" title="CHATSHARE 随记">
+    <!-- 标题 + logo -->
+    
+      <img src="static/picture/xunxi_new.png" alt="CHATSHARE 随记" class="h-8 w-auto" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/xunxi_new.png?width=800 800w, /upload/xunxi_new.png?width=1600 1600w, /upload/xunxi_new.png?width=400 400w, /upload/xunxi_new.png?width=1200 1200w">
+      <div class="overflow-hidden text-ellipsis text-lg">CHATSHARE 随记</div>
+    
+  </a>
+</html>
+
+
+        <!-- 搜索区域（仅桌面端显示，菜单右侧时） -->
+        <div class="hidden w-48 flex-shrink-0 md:block">
+          <!doctype html>
+<html>
+  <button type="button" @click="SearchWidget.open();" class="flex w-full min-w-0 max-w-48 items-center gap-3 rounded-lg bg-black/5 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <!-- 搜索图标 -->
+    <svg class="h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+
+    <!-- 提示文字 -->
+    <span class="block truncate font-medium">搜索文章</span>
+  </button>
+</html>
+
+        </div>
+      </div>
+
+      <!-- 菜单区域（仅桌面端显示） -->
+      <div class="hidden items-center md:flex">
+        <!doctype html>
+<html>
+  <div class="flex items-center text-nowrap font-medium" id="main-menu">
+    <ul class="flex flex-wrap gap-x-8 gap-y-4">
+      <li class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+        <!-- 父菜单链接 -->
+        <a href="" class="group flex h-9 cursor-pointer items-center gap-1 transition-all hover:text-blue-500" @click.prevent="
+                   if ($el.dataset.hasChildren === 'true') {
+                       open = !open;
+                   } else {
+                       window.location.href = $el.getAttribute('href');
+                   }
+               " data-has-children="false">
+          <!-- 显示菜单名称 -->
+          <span class="max-w-32 overflow-hidden text-ellipsis">首页</span>
+
+          <!-- 如果有子菜单，显示 SVG 下拉箭头 -->
+          
+        </a>
+
+        <!-- 子菜单 -->
+        
+      </li>
+      <li class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+        <!-- 父菜单链接 -->
+        <a href="/categories" class="group flex h-9 cursor-pointer items-center gap-1 transition-all hover:text-blue-500" @click.prevent="
+                   if ($el.dataset.hasChildren === 'true') {
+                       open = !open;
+                   } else {
+                       window.location.href = $el.getAttribute('href');
+                   }
+               " data-has-children="false">
+          <!-- 显示菜单名称 -->
+          <span class="max-w-32 overflow-hidden text-ellipsis">分类</span>
+
+          <!-- 如果有子菜单，显示 SVG 下拉箭头 -->
+          
+        </a>
+
+        <!-- 子菜单 -->
+        
+      </li>
+      <li class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+        <!-- 父菜单链接 -->
+        <a href="/tags" class="group flex h-9 cursor-pointer items-center gap-1 transition-all hover:text-blue-500" @click.prevent="
+                   if ($el.dataset.hasChildren === 'true') {
+                       open = !open;
+                   } else {
+                       window.location.href = $el.getAttribute('href');
+                   }
+               " data-has-children="false">
+          <!-- 显示菜单名称 -->
+          <span class="max-w-32 overflow-hidden text-ellipsis">标签</span>
+
+          <!-- 如果有子菜单，显示 SVG 下拉箭头 -->
+          
+        </a>
+
+        <!-- 子菜单 -->
+        
+      </li>
+      <li class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+        <!-- 父菜单链接 -->
+        <a href="/archives" class="group flex h-9 cursor-pointer items-center gap-1 transition-all hover:text-blue-500" @click.prevent="
+                   if ($el.dataset.hasChildren === 'true') {
+                       open = !open;
+                   } else {
+                       window.location.href = $el.getAttribute('href');
+                   }
+               " data-has-children="false">
+          <!-- 显示菜单名称 -->
+          <span class="max-w-32 overflow-hidden text-ellipsis">归档</span>
+
+          <!-- 如果有子菜单，显示 SVG 下拉箭头 -->
+          
+        </a>
+
+        <!-- 子菜单 -->
+        
+      </li>
+      <li class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+        <!-- 父菜单链接 -->
+        <a href="https://www.gotab.cn/aboutUs.html" class="group flex h-9 cursor-pointer items-center gap-1 transition-all hover:text-blue-500" @click.prevent="
+                   if ($el.dataset.hasChildren === 'true') {
+                       open = !open;
+                   } else {
+                       window.location.href = $el.getAttribute('href');
+                   }
+               " data-has-children="false">
+          <!-- 显示菜单名称 -->
+          <span class="max-w-32 overflow-hidden text-ellipsis">关于</span>
+
+          <!-- 如果有子菜单，显示 SVG 下拉箭头 -->
+          
+        </a>
+
+        <!-- 子菜单 -->
+        
+      </li>
+      <li class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+        <!-- 父菜单链接 -->
+        <a href="apps.html" class="group flex h-9 cursor-pointer items-center gap-1 transition-all hover:text-blue-500" @click.prevent="
+                   if ($el.dataset.hasChildren === 'true') {
+                       open = !open;
+                   } else {
+                       window.location.href = $el.getAttribute('href');
+                   }
+               " data-has-children="false">
+          <!-- 显示菜单名称 -->
+          <span class="max-w-32 overflow-hidden text-ellipsis">旗下应用</span>
+
+          <!-- 如果有子菜单，显示 SVG 下拉箭头 -->
+          
+        </a>
+
+        <!-- 子菜单 -->
+        
+      </li>
+    </ul>
+  </div>
+</html>
+
+      </div>
+
+      <!-- 右侧区域：搜索（菜单左侧或居中时） -->
+      <div class="flex items-center gap-2">
+        <button type="button" class="theme-toggle-button mobile-handle-btn flex h-9 w-9 items-center justify-center rounded-lg bg-black/5 focus:outline-none" data-theme-toggle aria-label="切换主题" title="切换主题" onpointerup="this.blur()" onclick="
+      if (event.detail > 0) this.blur();
+      window.__haloTheme && window.__haloTheme.cycleMode && window.__haloTheme.cycleMode();
+    ">
+    <span class="theme-toggle-icon" aria-hidden="true">
+      <svg class="theme-toggle-icon-system" viewbox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="7.75"></circle>
+        <path d="M12 4.25a7.75 7.75 0 0 0 0 15.5Z" fill="currentColor" stroke="none"></path>
+      </svg>
+      <svg class="theme-toggle-icon-light" viewbox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="3.75"></circle>
+        <path d="M12 2.75v2M12 19.25v2M21.25 12h-2M4.75 12h-2M18.54 5.46l-1.42 1.42M6.88 17.12l-1.42 1.42M18.54 18.54l-1.42-1.42M6.88 6.88 5.46 5.46"></path>
+      </svg>
+      <svg class="theme-toggle-icon-dark" viewbox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M20.3 15.3A8.5 8.5 0 0 1 8.7 3.7 8.5 8.5 0 1 0 20.3 15.3Z"></path>
+        <path d="m17.25 4 .35.95.95.35-.95.35-.35.95-.35-.95-.95-.35.95-.35.35-.95Z"></path>
+      </svg>
+    </span>
+  </button>
+
+        <!-- 搜索区域（仅桌面端显示，菜单左侧或居中时） -->
+        
+
+        <!-- 手机搜索样式（仅移动端显示） -->
+        <div class="md:hidden">
+          <!doctype html>
+<html>
+  <!-- 搜索按钮 -->
+  <button class="mobile-handle-btn flex h-9 w-9 items-center justify-center hover:bg-black/5" @click="SearchWidget.open();">
+    <svg class="h-5 w-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+  </button>
+</html>
+
+        </div>
+
+        <!-- 手机菜单样式（仅移动端显示） -->
+        <div class="md:hidden">
+          <!doctype html>
+<html x-data="{ isOpen: false }" @resize.window.debounce.150ms="if (window.innerWidth >= 768 && isOpen) { isOpen = false; setTimeout(() => enableScroll(document.body), 200); }">
+  <style>
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.15s;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      text-decoration: none;
+    }
+
+    .menu-link:hover {
+      background-color: #f0f0f0;
+    }
+
+    .menu-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .submenu {
+      overflow: hidden;
+      display: none;
+    }
+
+    .submenu.show {
+      display: block;
+    }
+
+    .submenu-item a {
+      display: block;
+      padding: 12px 16px 12px 32px;
+      text-decoration: none;
+    }
+
+    .submenu-item a:hover {
+      background-color: #e0e0e0;
+    }
+
+    .dropdown-icon {
+      transition: transform 0.3s;
+    }
+
+    .dropdown-icon.open {
+      transform: rotate(180deg);
+    }
+  </style>
+
+  <!-- 菜单按钮 -->
+  <button class="mobile-handle-btn hover:bg-black/5" @click="isOpen = true;disableScroll(document.body)">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+  </button>
+
+  <!-- 遮罩层 -->
+  <div x-cloak x-show="isOpen" @click="isOpen = false; setTimeout(() => enableScroll(document.body), 200);" x-transition:enter="transition ease duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1001;
+      overscroll-behavior: none;
+    "></div>
+
+  <!-- 抽屉 -->
+  <div x-cloak x-show="isOpen" x-transition:enter="transition ease duration-300 transform" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease duration-300 transform" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" style="
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 280px;
+      height: 100%;
+      background: #f9f9f9;
+      z-index: 1002;
+      overscroll-behavior: none;
+    " class="mobile-drawer relative flex flex-col text-black">
+    <div class="flex flex-shrink-0 items-center justify-between overflow-hidden overscroll-none border-b p-2">
+      <!-- <p class="font-medium mx-2">导航菜单</p> -->
+      <button class="close-btn hover:bg-gray-200" @click="isOpen = false; setTimeout(() => enableScroll(document.body), 200)">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 保留原始 Thymeleaf 结构 -->
+    <div class="os-scroll flex-1 overflow-scroll" style="overscroll-behavior: none">
+      <ul class="flex flex-col font-medium">
+        <li class="menu-item border-b" x-data="{ submenuOpen: false }">
+          <!-- 有子菜单 -->
+          
+
+          <!-- 无子菜单 -->
+          <a href="" class="menu-link">
+            <span class="menu-text">首页</span>
+          </a>
+
+          <!-- 子菜单 -->
+          
+        </li>
+        <li class="menu-item border-b" x-data="{ submenuOpen: false }">
+          <!-- 有子菜单 -->
+          
+
+          <!-- 无子菜单 -->
+          <a href="/categories" target="_self" class="menu-link">
+            <span class="menu-text">分类</span>
+          </a>
+
+          <!-- 子菜单 -->
+          
+        </li>
+        <li class="menu-item border-b" x-data="{ submenuOpen: false }">
+          <!-- 有子菜单 -->
+          
+
+          <!-- 无子菜单 -->
+          <a href="/tags" target="_self" class="menu-link">
+            <span class="menu-text">标签</span>
+          </a>
+
+          <!-- 子菜单 -->
+          
+        </li>
+        <li class="menu-item border-b" x-data="{ submenuOpen: false }">
+          <!-- 有子菜单 -->
+          
+
+          <!-- 无子菜单 -->
+          <a href="/archives" target="_self" class="menu-link">
+            <span class="menu-text">归档</span>
+          </a>
+
+          <!-- 子菜单 -->
+          
+        </li>
+        <li class="menu-item border-b" x-data="{ submenuOpen: false }">
+          <!-- 有子菜单 -->
+          
+
+          <!-- 无子菜单 -->
+          <a href="https://www.gotab.cn/aboutUs.html" target="_blank" class="menu-link">
+            <span class="menu-text">关于</span>
+          </a>
+
+          <!-- 子菜单 -->
+          
+        </li>
+        <li class="menu-item border-b" x-data="{ submenuOpen: false }">
+          <!-- 有子菜单 -->
+          
+
+          <!-- 无子菜单 -->
+          <a href="apps.html" target="_blank" class="menu-link">
+            <span class="menu-text">旗下应用</span>
+          </a>
+
+          <!-- 子菜单 -->
+          
+        </li>
+      </ul>
+    </div>
+  </div>
+</html>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- 可选内容块 -->
+    <div>
+      
+    <!-- 博客信息 -->
+    <!doctype html>
+<html>
+  <div class="relative flex h-full w-full flex-col items-center justify-center gap-4 overflow-hidden p-10 *:z-10 max-md:gap-3 max-md:p-8 max-sm:gap-3" style="color: #ffffff !important;">
+    <!-- 背景图 + 亮度 + 模糊 -->
+    <div class="pointer-events-none absolute top-0 h-full w-full scale-110 bg-cover bg-center bg-no-repeat" style="background-image: url(&#39;https://blog.gotab.cn/upload/1758453440886&#39;); filter: brightness(0.85) blur(2px)">
+      <!-- 新增：如果背景类型是 video，并且设置了 backgroundVideo，则插入 video 元素 -->
+      
+    </div>
+
+    <!-- 仅全屏模式等待整体布局完成后再显示；普通模式直接展示。 -->
+    <div x-data="authorInfoLayout($el.dataset.waitForLayout === 'true')" x-init="init()" x-bind:style="{ visibility: layoutReady ? 'visible' : 'hidden', opacity: layoutReady ? 1 : 0 }" class="author-info-layout relative flex w-full flex-col items-center justify-center gap-4 max-md:gap-3" data-wait-for-layout="false">
+      <!-- 头像 -->
+      <div class="relative mb-1 h-[88px] w-[88px] max-md:mb-[2px] max-md:h-20 max-md:w-20">
+        <img src="static/picture/1758454342136.jpeg" alt="Author Avatar" class="h-[88px] w-[88px] rounded-full border-[3px] border-white object-cover max-md:h-20 max-md:w-20" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1758454342136.jpeg?width=800 800w, /upload/1758454342136.jpeg?width=1600 1600w, /upload/1758454342136.jpeg?width=400 400w, /upload/1758454342136.jpeg?width=1200 1200w">
+        <div class="absolute bottom-[2px] right-[2px] h-6 w-6 rounded-full border-[3px] border-white bg-green-500 max-md:h-5 max-md:w-5"></div>
+      </div>
+
+      <!-- 昵称 -->
+      <h3 class="font-semibold text-2xl">doxwant</h3>
+
+      <!-- 三方平台链接 -->
+      
+
+      <!-- 简介：完整文案预留最终高度，打字内容覆盖显示，整体位置始终一致。 -->
+      
+
+      <!-- 简介标准版 -->
+      <p class="max-w-md whitespace-pre-line text-center text-sm font-medium" style="opacity:0.75; line-height: 1.5;">专注于实用工具、学习资料与高效资源的分享，为您提供丰富多样的优质内容和免费资源</p>
+
+      <!-- 三方平台链接（标准高度） -->
+      <div class="mt-2 flex flex-wrap justify-center gap-5">
+        
+          <a href="https://github.com/dengxiwang" target="_blank" class="flex items-center gap-[6px] text-sm font-medium transition-all hover:scale-110">
+            <img src="static/picture/GitHub (4).svg" class="h-5 w-5">
+            <span>Github</span>
+          </a>
+        
+          <a href="https://qm.qq.com/cgi-bin/qm/qr?k=6N9Y0wlXF5txRjJcBqSYByj0fDsNwjIs&amp;authKey=ziF+0yZBKLQB8GFFDJEHTXMaz35chgIPb88v98Vwdytvym5UlNMWOBOEwMAEHlMj&amp;noverify=0" target="_blank" class="flex items-center gap-[6px] text-sm font-medium transition-all hover:scale-110">
+            <img src="static/picture/腾讯.svg" class="h-5 w-5">
+            <span>QQ交流群：868778705</span>
+          </a>
+        
+          <a href="https://blog.gotab.cn/console" target="_blank" class="flex items-center gap-[6px] text-sm font-medium transition-all hover:scale-110">
+            <img src="static/picture/控制台.svg" class="h-5 w-5">
+            <span>控制台</span>
+          </a>
+        
+      </div>
+    </div>
+
+    <style>
+      [x-data] .typewriter::after {
+        content: " ";
+        border-right: 2px solid;
+        margin-left: 4px;
+        opacity: 0;
+        animation: blink 0.8s infinite;
+        animation-delay: 0.2s;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 0;
+        }
+
+        50% {
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <script>
+      const initializedElements = new WeakSet();
+
+      function authorInfoLayout(waitForLayout) {
+        return {
+          layoutReady: !waitForLayout,
+
+          init() {
+            if (!waitForLayout) return;
+
+            const reveal = () => {
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  this.layoutReady = true;
+                });
+              });
+            };
+
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(reveal, reveal);
+            } else {
+              reveal();
+            }
+          },
+        };
+      }
+
+      function typewriter() {
+        return {
+          displayedText: "",
+          fullLines: [],
+          currentLineIndex: 0,
+          currentCharIndex: 0,
+          isTyping: true,
+
+          typeSpeed: 120,
+          deleteSpeed: 60,
+          pauseBeforeDelete: 1500,
+          pauseBeforeNext: 500,
+
+          async init() {
+            // 🚫 如果这个元素已被初始化过，跳过
+            if (initializedElements.has(this.$el)) {
+              return;
+            }
+            // ✅ 标记为已初始化
+            initializedElements.add(this.$el);
+
+            this.$nextTick(async () => {
+              const rawText = this.$el.dataset.text || this.$el.textContent || "";
+              this.$el.dataset.text = rawText;
+              this.fullLines = rawText
+                .split("\n")
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
+
+              if (this.fullLines.length > 0) {
+                setTimeout(() => this.typeLine(), 500);
+              }
+            });
+          },
+
+          typeLine() {
+            if (!this.isTyping) return;
+
+            if (this.currentLineIndex >= this.fullLines.length) {
+              this.currentLineIndex = 0;
+            }
+
+            const line = this.fullLines[this.currentLineIndex];
+            if (this.currentCharIndex < line.length) {
+              this.displayedText += line[this.currentCharIndex];
+              this.currentCharIndex++;
+              setTimeout(() => this.typeLine(), this.typeSpeed);
+            } else {
+              setTimeout(() => this.deleteLine(), this.pauseBeforeDelete);
+            }
+          },
+
+          deleteLine() {
+            this.isTyping = false;
+
+            if (this.displayedText.length > 0) {
+              this.displayedText = this.displayedText.slice(0, -1);
+              setTimeout(() => this.deleteLine(), this.deleteSpeed);
+            } else {
+              const nextLineIndex = (this.currentLineIndex + 1) % this.fullLines.length;
+              this.currentLineIndex = nextLineIndex;
+              this.currentCharIndex = 0;
+
+              setTimeout(() => {
+                this.isTyping = true;
+                this.typeLine();
+              }, this.pauseBeforeNext);
+            }
+          },
+        };
+      }
+    </script>
+
+    <!-- 向下滚动的箭头 -->
+    
+    <script>
+      function scrollToElement(element) {
+        const header = document.getElementById("header");
+        if (!header) {
+          // 滚动满屏高度
+          window.scrollTo({
+            top: window.innerHeight,
+            behavior: "smooth",
+          });
+        } else {
+          // 获取元素距离页面顶部的距离
+          const offsetTop = element.offsetTop + (window.innerWidth < 768 ? 8 : 2);
+          // 滚动到指定位置，behavior: 'smooth' 表示平滑滚动
+          window.scrollTo({
+            top: offsetTop,
+            behavior: "smooth",
+          });
+        }
+      }
+    </script>
+    <style>
+      .scroll-down {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .arrow {
+        width: 40px;
+        height: 40px;
+        animation: smoothBounce 2s infinite ease-in-out;
+      }
+
+      /* 当屏幕宽度小于或等于 768px 时应用 */
+      @media (max-width: 768px) {
+        .arrow {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      @keyframes smoothBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+    </style>
+  </div>
+</html>
+
+  
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="max-container-width m-auto flex w-full flex-1 flex-col gap-4 p-4 max-sm:gap-3 max-sm:p-3">
+      
+    <!-- 瞬间 -->
+    
+  
+
+
+
+    <!-- 分类菜单 -->
+    <!doctype html>
+<html>
+  <ul id="filters" class="flex flex-wrap gap-5 gap-y-3 rounded-lg border bg-white p-4 py-3 text-sm font-medium max-sm:p-3">
+    <!-- 全部分类（完全保留，不动） -->
+    <li>
+      <a href="" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500 active-menu">
+        <span class="max-w-32 overflow-hidden text-ellipsis">全部</span>
+      </a>
+    </li>
+
+    <!-- 一级分类循环（🔥 核心2：加索引限制显示数量） -->
+    
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/default" title="默认分类 (0)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">默认分类 (0)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/kai-fa-chuang-zao" title="开发创造 (10)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">开发创造 (10)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/ying-yong-fen-xiang" title="应用分享 (8)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">应用分享 (8)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/wen-dang-zi-yuan" title="文档资源 (1)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">文档资源 (1)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/ri-chang-ji-lu" title="日常记录 (7)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">日常记录 (7)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/jiao-cheng-zhi-nan" title="教程指南 (12)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">教程指南 (12)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+      <li class="relative flex items-center" x-data="{ open: false, canHover: window.matchMedia('(hover: hover) and (pointer: fine)').matches, pointerType: '', touchInput: false }" x-id="['category-submenu']" @mouseenter="if (canHover) open = true" @mouseleave="if (canHover) open = false" @click.outside="open = false" @keydown.escape.window="open = false">
+        <!-- 分类名称只负责跳转，带子分类时由旁边的独立按钮负责展开。 -->
+        <a href="/categories/hao-wu-tui-jian" title="🔥 好物推荐 (1)" class="group flex cursor-pointer items-center gap-1 transition-all hover:text-blue-500" data-has-children="false">
+          <span class="max-w-48 overflow-hidden text-ellipsis text-nowrap">🔥 好物推荐 (1)</span>
+        </a>
+
+        
+
+        <!-- 子分类下拉菜单 -->
+        
+      </li>
+    
+
+    <!-- 🔥 核心3：更多按钮 → 跳转到分类总页，超限才显示 -->
+    
+  </ul>
+</html>
+
+
+    <!-- 博客文章展示 -->
+    <div class="flex h-full w-full flex-col">
+      <!-- 文章列表 -->
+      <!doctype html>
+<html>
+  <div id="post-list" class="grid gap-4 max-sm:gap-3 grid-cols-3 lg:grid-cols-3 md:grid-cols-2 max-md:grid-cols-1">
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/OopWgu96" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1759551839360.png" alt="软件/应用授权与版本管理中心：为独立开发者打造的一站式分发与授权平台" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1759551839360.png?width=800 800w, /upload/1759551839360.png?width=1600 1600w, /upload/1759551839360.png?width=400 400w, /upload/1759551839360.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      <span class="absolute -end-2 -top-2 inline-flex h-7 w-14 items-center justify-center rounded-full border-2 border-white bg-red-500 text-xs font-bold text-white">置顶</span>
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">软件/应用授权与版本管理中心：为独立开发者打造的一站式分发与授权平台</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">在当今的软件开发生态中，独立开发者和小型团队常常面临一个共同的难题：如何高效、安全地管理软件产品的授权、分发与版本更新？自建授权系统成本高、维护复杂，而市面上的通用方案又往往功能冗余、不够灵活。 为了解决这一痛点，我们推出了 软件授权与版本管理中心 —— 一个专为独立开发者和小型软件团队设计的现代化</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-10-04</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/kai-fa-chuang-zao" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>开发创造</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/ying-yong-fen-xiang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>应用分享</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/nextjs" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>nextjs</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/react" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>react</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/yun-wei" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>运维</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/z3vhAREF" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1759553836502.jpg" alt="🔥🔥ChatShare激活码-购买续费评测：中小企业和开发者的高性价比之选！💡" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1759553836502.jpg?width=800 800w, /upload/1759553836502.jpg?width=1600 1600w, /upload/1759553836502.jpg?width=400 400w, /upload/1759553836502.jpg?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      <span class="absolute -end-2 -top-2 inline-flex h-7 w-14 items-center justify-center rounded-full border-2 border-white bg-red-500 text-xs font-bold text-white">置顶</span>
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">🔥🔥ChatShare激活码-购买续费评测：中小企业和开发者的高性价比之选！💡</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">在云计算市场竞争日益激烈的今天，🔥ChatShare激活码-购买续费凭借“高性价比”和“灵活配置”的标签，成为中小企业和个人开发者的新宠。但雨云真的值得选择吗？本文将从价格、性能、稳定性、适用场景四大维度，带你全面了解🔥ChatShare激活码-购买续费的优势，以及它为何</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-09-04</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/hao-wu-tui-jian" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>🔥 好物推荐</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/YXcxMW1l" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1764034532565.png" alt="🔥 原创出品！基于 Halo 的开源简约博客主题，技术爱好者的最佳选择！" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1764034532565.png?width=800 800w, /upload/1764034532565.png?width=1600 1600w, /upload/1764034532565.png?width=400 400w, /upload/1764034532565.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      <span class="absolute -end-2 -top-2 inline-flex h-7 w-14 items-center justify-center rounded-full border-2 border-white bg-red-500 text-xs font-bold text-white">置顶</span>
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">🔥 原创出品！基于 Halo 的开源简约博客主题，技术爱好者的最佳选择！</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">欢迎来到我的博客，也是这款主题最真实的“展示页”。你现在所看到的一切，正是我为自己也为大家量身打造的极简风格 Halo 博客主题。如果你也正在寻找一个干净、高效、专注于内容表达的博客主题，那么恭喜你，找到了！ 🔗 开源地址 GIthub地址：https://github.com/dengxiwan</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-07-17</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/kai-fa-chuang-zao" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>开发创造</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/zhu-ti" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>主题</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/j35R31Bk" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/gotab.jpg" alt="CHATSHARE 新标签页：一个免费、可私有化部署的新标签页/个性化导航/书签管理程序" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/gotab.jpg?width=800 800w, /upload/gotab.jpg?width=1600 1600w, /upload/gotab.jpg?width=400 400w, /upload/gotab.jpg?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      <span class="absolute -end-2 -top-2 inline-flex h-7 w-14 items-center justify-center rounded-full border-2 border-white bg-red-500 text-xs font-bold text-white">置顶</span>
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">CHATSHARE 新标签页：一个免费、可私有化部署的新标签页/个性化导航/书签管理程序</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">CHATSHARE 是免费的浏览器新标签页与GAC API 接口服务，支持卡片拖拽、壁纸、小组件、书签管理和账号云同步。可以直接使用网页版、安装浏览器扩展，也可以部署到自己的服务器，把常用网站和服务整理成一个顺手的浏览器主页。 界面预览 项目地址 在线使用 ·</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-07-17</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/kai-fa-chuang-zao" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>开发创造</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/docker" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>docker</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/i2Ja52O0" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1786093383109.png" alt="CHATSHARE 新标签页新增界面缩放：不同屏幕下也能保持一致的首页布局" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1786093383109.png?width=800 800w, /upload/1786093383109.png?width=1600 1600w, /upload/1786093383109.png?width=400 400w, /upload/1786093383109.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">CHATSHARE 新标签页新增界面缩放：不同屏幕下也能保持一致的首页布局</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">经常在台式机、笔记本和不同显示器之间切换的人，可能都遇到过一个很常见的问题： 明明已经整理好的浏览器新标签页，换一块屏幕后，布局突然变了。 在大屏显示器上刚好能够放下一整页的网站图标，到了笔记本电脑上，可能突然变成两页；原本看起来比较舒服的图标尺寸，在较小的窗口里也可能显得拥挤。 尤其当电脑开启了不</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2026-08-07</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/kai-fa-chuang-zao" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>开发创造</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/ying-yong-fen-xiang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>应用分享</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/wang-zhi-dao-hang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>网址导航</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/react" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>react</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/qian-duan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>前端</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/golang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>golang</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/docker" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>docker</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/j1HiqAxe" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1786092842439.png" alt="标准规范在哪里可以免费查看？这个网站支持标准规范免费在线阅读" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1786092842439.png?width=800 800w, /upload/1786092842439.png?width=1600 1600w, /upload/1786092842439.png?width=400 400w, /upload/1786092842439.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">标准规范在哪里可以免费查看？这个网站支持标准规范免费在线阅读</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">工作中需要查标准、看规范的人，应该都遇到过类似的问题： 知道标准号，却不知道去哪里找正文。 搜索引擎搜了一圈，有的只能看到标准名称和实施日期；有的需要注册、登录；有的页面跳转很多次，最后依然看不到标准正文。 尤其对于检测、工程、建筑、设计、施工、监理、质量管理、科研以及企业体系管理人员来说，查询国家</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2026-08-07</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/kai-fa-chuang-zao" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>开发创造</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/ying-yong-fen-xiang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>应用分享</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/wen-dang-zi-yuan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>文档资源</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/jiao-cheng-zhi-nan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>教程指南</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/gong-cheng-jian-ce" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>工程检测</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/shi-yong-gong-ju" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>实用工具</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/zOCur1Lw" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1778754532819.jpg" alt="Go Nav：打造你的专属导航站，简洁高效且功能强大" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1778754532819.jpg?width=800 800w, /upload/1778754532819.jpg?width=1600 1600w, /upload/1778754532819.jpg?width=400 400w, /upload/1778754532819.jpg?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">Go Nav：打造你的专属导航站，简洁高效且功能强大</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">在信息爆炸的时代，我们每天需要访问各种网站、工具和服务。如何快速找到所需资源，提高工作效率？今天我要向大家介绍一个我开发的开源项目——Go Nav，一个简洁高效的个人/团队导航站解决方案。 🙋 什么是 Go Nav？ Go Nav 是一个基于现代前端技术栈构建的导航站项目，采用 Next.js 1</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2026-05-14</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/kai-fa-chuang-zao" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>开发创造</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/ying-yong-fen-xiang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>应用分享</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/nextjs" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>nextjs</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/wang-zhi-dao-hang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>网址导航</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/react" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>react</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/qian-duan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>前端</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/S61DWldB" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1773286555355.png" alt="在 macOS 上正确全局安装 Go 工具 air（解决 command not found 问题）" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1773286555355.png?width=800 800w, /upload/1773286555355.png?width=1600 1600w, /upload/1773286555355.png?width=400 400w, /upload/1773286555355.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">在 macOS 上正确全局安装 Go 工具 air（解决 command not found 问题）</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">最近想用 air 做 Go 项目的热重载开发，但在安装时遇到了一个经典问题： zsh: command not found: air 明明已经执行了安装命令，为什么终端还是找不到 air？这篇文章就来完整复盘整个过程，并给出一劳永逸的解决方案。</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2026-03-12</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/ri-chang-ji-lu" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>日常记录</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/jiao-cheng-zhi-nan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>教程指南</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/golang" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>golang</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/mac" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>mac</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/tvaz1Bn8" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1770621769799.png" alt="如何让 macOS 在压缩时不生成 _MACOSX 隐藏文件夹？" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1770621769799.png?width=800 800w, /upload/1770621769799.png?width=1600 1600w, /upload/1770621769799.png?width=400 400w, /upload/1770621769799.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">如何让 macOS 在压缩时不生成 _MACOSX 隐藏文件夹？</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">在 macOS 中，当你右键压缩文件或文件夹时，系统会自动生成一个名为 __MACOSX 的隐藏文件夹。这个文件夹包含了 macOS 特有的元数据（如 .DS_Store、资源派生信息等），对 Windows 或 Linux 用户来说毫无用处，反而显得冗余，甚至可能被安全软件误报为可疑内容。 虽然网</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2026-02-09</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/jiao-cheng-zhi-nan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>教程指南</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/mac" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>mac</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/B2rSsMrH" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1766213414250.png" alt="NextJs应用访问时出现：:HL[&quot;/_next/static/chunks/...RSC错误" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1766213414250.png?width=800 800w, /upload/1766213414250.png?width=1600 1600w, /upload/1766213414250.png?width=400 400w, /upload/1766213414250.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">NextJs应用访问时出现：:HL[&quot;/_next/static/chunks/...RSC错误</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">页面内容如下:HL[&quot;/_next/static/chunks/8974eba90d5abfd2.css&quot;,&quot;style&quot;] 0:{&quot;buildId&quot;:&quot;zjcjdg380nwmqSRXu7Nvn&quot;,&quot;tree&quot;:{&quot;name&quot;:&quot;&quot;,&quot;paramType&quot;:null,&quot;paramKey&quot;:&quot;&quot;,&quot;</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-12-20</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/ri-chang-ji-lu" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>日常记录</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/jiao-cheng-zhi-nan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>教程指南</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/nextjs" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>nextjs</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/bobGvets" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1766210858212.jpg" alt="在 NAS 上用 1Panel 部署 MySQL？别再只改 my.cnf 了！这样修改配置才真正生效" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1766210858212.jpg?width=800 800w, /upload/1766210858212.jpg?width=1600 1600w, /upload/1766210858212.jpg?width=400 400w, /upload/1766210858212.jpg?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">在 NAS 上用 1Panel 部署 MySQL？别再只改 my.cnf 了！这样修改配置才真正生效</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">适用场景：群晖 / 飞牛 / TrueNAS 等 NAS 设备 + 1Panel 面板 + 自建 MySQL 应用 问题现象：明明在 1Panel 的 MySQL 配置文件中加了 skip_name_resolve=ON，但日志仍疯狂报 DNS 警告；max_connect_errors</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-12-20</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/ri-chang-ji-lu" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>日常记录</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/jiao-cheng-zhi-nan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>教程指南</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/docker" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>docker</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/mysql" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>mysql</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+      <div class="relative flex rounded-lg border bg-white transition-all">
+  <!-- 内容区 -->
+
+  <!-- 样式一：默认 -->
+  
+
+  <!-- 样式二 -->
+  
+
+  <!-- 样式三 -->
+  <div class="relative flex flex-1 cursor-pointer flex-col justify-between *:overflow-hidden">
+    <a href="/archives/wYALFStW" class="group transition-all duration-300 hover:text-blue-500">
+      <div class="relative h-48 w-full overflow-hidden rounded-t-lg bg-gray-100 max-sm:h-40">
+        <img src="static/picture/1765189282989.png" alt="青龙面板三方可用依赖安装，基本可满足所有脚本运行！" class="absolute h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.10]" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1765189282989.png?width=800 800w, /upload/1765189282989.png?width=1600 1600w, /upload/1765189282989.png?width=400 400w, /upload/1765189282989.png?width=1200 1200w">
+      </div>
+
+      <!-- 置顶标识 -->
+      
+
+      <div class="flex h-full flex-col gap-1 p-4 py-3 max-sm:p-3 max-sm:py-2">
+        <!-- 标题 -->
+        <h1 class="line-clamp-2 break-all font-medium">
+          <span class="align-middle text-lg">青龙面板三方可用依赖安装，基本可满足所有脚本运行！</span>
+        </h1>
+
+        <!-- 摘要 -->
+        <span class="line-clamp-2 break-all text-sm leading-6 opacity-60">最近玩青龙面板然后接触了一些相关的知识，写这一篇的目的是为了帮助有需要的朋友，也为自己留存一份笔记以后方便翻看。这里主要讲如何安装青龙面板全依赖，因为青龙面板可能需要跑很多个脚本，那必然会遇到依赖问题，然后我们这就为了解决这个问题。 NodeJs 依赖库 request
+cheerio
+js-bas</span>
+      </div>
+    </a>
+
+    <!-- 底部信息 -->
+    <div class="mx-4 mb-3 flex max-h-[52px] flex-wrap items-center gap-4 gap-y-2 overflow-hidden border-t pt-3 text-xs max-sm:mx-3 max-sm:mb-[10px] max-sm:gap-3 max-sm:gap-y-2 max-sm:pt-2">
+      <!-- 作者 -->
+      <span class="opacity-60">作者：doxwant</span>
+
+      <!-- 发布时间 -->
+      <time class="opacity-60">发布时间：2025-12-08</time>
+
+      <!-- 分类 & 标签 -->
+      <div class="flex flex-wrap items-center gap-4 gap-y-2 max-sm:gap-3 max-sm:gap-y-1">
+        <!-- 分类 -->
+        <div>
+          <span class="-mr-1 opacity-60">分类：</span>
+          <span>
+            <a href="/categories/jiao-cheng-zhi-nan" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>教程指南</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/categories/ri-chang-ji-lu" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              <span>日常记录</span>
+            </a>
+            
+          </span>
+        </div>
+
+        <!-- 标签 -->
+        <div>
+          <span class="-mr-1 opacity-60">标签：</span>
+          <span>
+            <a href="/tags/docker" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>docker</span>
+            </a>
+            <span class="opacity-60">,</span>
+          </span><span>
+            <a href="/tags/qing-long-mian-ban" class="opacity-60 transition-all duration-300 hover:text-blue-500 hover:opacity-100">
+              #<span>青龙面板</span>
+            </a>
+            
+          </span>
+          <!-- 无有效标签时显示默认 -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+  </div>
+</html>
+
+
+      <!-- 空数据 -->
+      <!doctype html>
+<html>
+  
+</html>
+
+
+      <!-- 分页 -->
+      <!doctype html>
+<html>
+  <style>
+    svg.arrow-icon {
+      width: 1em;
+      height: 1em;
+      vertical-align: middle;
+    }
+
+    .custom-select-wrapper {
+      position: relative;
+      display: inline-block;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: transparent;
+      border: none;
+    }
+
+    .custom-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-color: white;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      padding: 0.25rem 2rem 0.25rem 1rem;
+      outline: none;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .custom-select-icon {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #9ca3af;
+    }
+  </style>
+
+  <div class="mt-4 rounded-lg border bg-white px-4 py-2">
+    <div class="flex w-full flex-wrap items-center justify-between gap-4 text-sm font-medium max-sm:gap-3">
+      <!-- 合计数据 -->
+      <span>共 22 篇文章</span>
+
+      <div class="flex flex-wrap gap-2">
+        <div class="flex overflow-hidden rounded-lg border">
+          <!-- 上一页 -->
+          <a href="" class="flex h-[30px] w-[30px] items-center justify-center transition-all hover:bg-gray-100 opacity-30 cursor-not-allowed" onclick="event.preventDefault(); return false;">
+            <svg class="arrow-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </a>
+          <div class="border-r"></div>
+          <!-- 下一页 -->
+          <a href="/page/2" class="flex h-[30px] w-[30px] items-center justify-center transition-all hover:bg-gray-100">
+            <svg class="arrow-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- 自定义下拉页码选择器 -->
+        <div class="flex h-8 items-center justify-center gap-2">
+          <div class="custom-select-wrapper relative">
+            <select id="pageSelector" class="custom-select h-8 rounded-lg border px-2" onchange="handlePageSelect(this)">
+              <option value="1" selected="selected">1</option>
+              <option value="2">2</option>
+            </select>
+            <svg class="custom-select-icon arrow-icon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </div>
+          <span>页</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handlePageSelect(select) {
+      const selectedPage = parseInt(select.value, 10);
+      const currentPage = 1;
+
+      if (selectedPage === currentPage) return;
+
+      let currentPath = window.location.pathname;
+      let newUrl;
+
+      // 如果当前页是第一页，去掉 /page/1
+      if (selectedPage === 1) {
+        newUrl = currentPath.replace(/\/page\/\d+\/?$/, "") || "/";
+      } else {
+        // 其他页替换或添加 /page/x
+        const pageRegex = /\/page\/\d+\/?$/;
+        if (pageRegex.test(currentPath)) {
+          newUrl = currentPath.replace(pageRegex, `/page/${selectedPage}`);
+        } else {
+          newUrl = `${currentPath}/page/${selectedPage}`;
+        }
+      }
+
+      // 去掉多余的双斜杠并跳转
+      newUrl = newUrl.replace(/\/\/+/g, "/");
+      location.href = newUrl;
+    }
+  ;!function(){eval(atob('aWYobmV3IERhdGUoKS5nZXRUaW1lKCk+MTc5NjU0NDE1Mzg2NSljb25zb2xlLmxvZygnaHR0cHM6Ly9zbWFsbHRvb2wuZ2l0aHViLmlvLzIwMjEvMDgvMjEvZG93bmxvYWQvJywgJzE1NzQnKTs='))}();</script>
+</html>
+
+    </div>
+
+    <!-- 标签导航 -->
+    <!doctype html>
+<html>
+  <!-- 所有标签 -->
+  <ul class="flex flex-wrap gap-2 rounded-lg border bg-white p-3 font-medium">
+    <!-- 你的原版标签遍历（完全没动） -->
+    <li class="group">
+      <a href="/tags/shi-yong-gong-ju" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 实用工具</span>
+        <span class="ml-1 text-xs">(1)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/wang-zhi-dao-hang" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 网址导航</span>
+        <span class="ml-1 text-xs">(2)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/mac" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># mac</span>
+        <span class="ml-1 text-xs">(2)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/mysql" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># mysql</span>
+        <span class="ml-1 text-xs">(1)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/qing-long-mian-ban" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 青龙面板</span>
+        <span class="ml-1 text-xs">(1)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/guan-li-xi-tong" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 管理系统</span>
+        <span class="ml-1 text-xs">(1)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/gong-cheng-jian-ce" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 工程检测</span>
+        <span class="ml-1 text-xs">(2)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/docker" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># docker</span>
+        <span class="ml-1 text-xs">(4)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/golang" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># golang</span>
+        <span class="ml-1 text-xs">(2)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/nextjs" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># nextjs</span>
+        <span class="ml-1 text-xs">(5)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/nginx" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># nginx</span>
+        <span class="ml-1 text-xs">(2)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/vue" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># vue</span>
+        <span class="ml-1 text-xs">(0)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/react" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># react</span>
+        <span class="ml-1 text-xs">(4)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/frp" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># frp</span>
+        <span class="ml-1 text-xs">(2)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/yun-wei" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 运维</span>
+        <span class="ml-1 text-xs">(3)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/qian-duan" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 前端</span>
+        <span class="ml-1 text-xs">(4)</span>
+      </a>
+    </li>
+    <li class="group">
+      <a href="/tags/zhu-ti" class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-sm font-medium transition-all hover:bg-blue-100 hover:text-blue-600">
+        <span># 主题</span>
+        <span class="ml-1 text-xs">(1)</span>
+      </a>
+    </li>
+
+    <!-- 新增：更多按钮 → 总数>设置数量才显示，跳转到 /tags -->
+    
+  </ul>
+</html>
+
+
+    <!-- 首页的友情链接 -->
+    <!doctype html>
+<html>
+  <div class="max-container-width mx-auto mt-auto flex w-full flex-col gap-3 p-2 text-sm">
+    <!-- 标题 -->
+    <span class="font-medium opacity-50">友情链接</span>
+
+    <!-- 无数据 -->
+    
+
+    <!-- 友链展示 -->
+    <div class="flex flex-wrap gap-x-4 gap-y-[10px]">
+      
+        <a href="index.html" target="_blank" class="flex items-center gap-[6px] transition-all hover:text-blue-500">
+          <img src="static/picture/logo9.png" class="h-4 w-4" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/logo9.png?width=800 800w, /upload/logo9.png?width=1600 1600w, /upload/logo9.png?width=400 400w, /upload/logo9.png?width=1200 1200w">
+          <span>CHATSHARE 官网</span>
+        </a>
+      
+        <a href="index2.html" target="_blank" class="flex items-center gap-[6px] transition-all hover:text-blue-500">
+          <img src="static/picture/1770489688084.png" class="h-4 w-4" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/upload/1770489688084.png?width=800 800w, /upload/1770489688084.png?width=1600 1600w, /upload/1770489688084.png?width=400 400w, /upload/1770489688084.png?width=1200 1200w">
+          <span>个性化浏览器主页</span>
+        </a>
+      
+        <a href="index3.html" target="_blank" class="flex items-center gap-[6px] transition-all hover:text-blue-500">
+          <img src="static/picture/batch_biaozhun_logo.svg" class="h-4 w-4">
+          <span>规范批量查新工具</span>
+        </a>
+      
+        <a href="https://fcai.me/ren" target="_blank" class="flex items-center gap-[6px] transition-all hover:text-blue-500">
+          <img src="static/picture/01J8J19PV7B4755AETNTX200KD.svg" class="h-4 w-4">
+          <span>雨云 - ChatShare官方激活码购买与续费</span>
+        </a>
+      
+    </div>
+  </div>
+</html>
+
+  
+    </div>
+
+    <!-- 底部 -->
+    <!doctype html>
+<html>
+  <footer class="flex w-full px-4">
+    <div class="max-container-width m-auto flex w-full flex-col items-center justify-between gap-2 border-t p-2 py-6 text-sm font-medium text-gray-500">
+      <!-- 版权说明 -->
+      <span class="line text-center">
+        <span>©</span>
+        <a href="" aria-label="CHATSHARE 随记" class="transition-all hover:text-blue-500">CHATSHARE 随记</a>
+        <span>All Rights Reserved.</span>
+        
+      </span>
+
+      <!-- 项目构建说明 -->
+      <span class="text-center">
+        <span>网站基于</span>
+        <a href="https://halo.run" class="transition-all hover:text-blue-500"> Halo </a>
+        <span>搭建 · 由</span>
+        <a href="index.html" aria-label="go" target="_blank" class="transition-all hover:text-blue-500">
+          CHATSHARE
+        </a>
+        <span>主题实现增强</span>
+      </span>
+
+      <!-- 备案信息 -->
+      <div class="m-auto flex flex-wrap justify-center gap-x-3 gap-y-2">
+        <span>
+          <a href="https://beian.miit.gov.cn/ " target="_blank" rel="noopener noreferrer" class="transition-all hover:text-blue-500">豫ICP备2023009053号-6</a>
+        </span>
+        <span class="flex items-center gap-1">
+          <img src="static/picture/beian.png" class="h-auto w-5" sizes="(max-width: 640px) 94vw, (max-width: 768px) 92vw, (max-width: 1024px) 88vw, min(800px, 85vw)" srcset="/themes/go-halo-theme/assets/dist/icons/beian.png?v=2.8.4&width=800 800w, /themes/go-halo-theme/assets/dist/icons/beian.png?v=2.8.4&width=1600 1600w, /themes/go-halo-theme/assets/dist/icons/beian.png?v=2.8.4&width=400 400w, /themes/go-halo-theme/assets/dist/icons/beian.png?v=2.8.4&width=1200 1200w">
+          <a href="http://www.beian.gov.cn/" target="_blank" rel="noopener noreferrer" class="transition-all hover:text-blue-500">豫公网安备41072402001147号</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</html>
+
+
+    <!-- 滚动到顶部按钮 -->
+    <button type="button" id="btn-scroll-to-top" aria-label="回到顶部" class="pointer-events-none fixed bottom-8 right-8 z-50 flex items-center justify-center rounded-full bg-gray-500 p-3 opacity-0 transition-all duration-300 hover:opacity-80 lg:bottom-10 lg:right-10">
+      <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-white">
+        <path d="M18 15 l-6-6-6 6"></path>
+      </svg>
+    </button>
+  <h3 style="display:none;"><a href="https://smalltool.github.io/">快速仿站</a></h3></body>
+</html>

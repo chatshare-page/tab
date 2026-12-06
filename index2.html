@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta name="gotab-asset-cache" content="4929a16a15f3eaec77a9" data-scope="/">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-DFkPMeKQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/wallpaperStartupLayer-BovkagDb.js">
+    <link rel="modulepreload" crossorigin href="/assets/wallpaperStartupCache-DgPc5X9L.js">
+    <link rel="modulepreload" crossorigin href="/assets/serverResourceUrl-BYWkrYc8.js">
+    <script type="module" async src="static/js/wallpaperStartup-xcu9VMm0.js"></script>
+  <link rel="stylesheet" href="static/css/antd-static-2047d6ecc19e.css">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <style>html[data-gotab-share-loading] body,html[data-gotab-share-loading]>#wallpaper-startup-layer{visibility:hidden;opacity:0}</style>
+    <link rel="preload" href="/fonts/roboto.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/fonts/roboto_bold.woff" as="font" type="font/woff" crossorigin>
+    <template id="gotab-default-title"><title>CHATSHARE 新标签页</title></template>
+    <script data-gotab-title-inline data-src="/startupTitle.js?v=03dfffc47c48" data-server="https://web.gotab.cn" data-share-entry="/assets/sharePageStartup-CibA0iKT.js" data-share-imports="/assets/wallpaperStartupLayer-BovkagDb.js /assets/serverResourceUrl-BYWkrYc8.js /assets/sharePath-B4SSQlpr.js /assets/iconImageDataCache-DJLzgIDR.js /assets/safeJson-DhIUjQG7.js /assets/wallpaperStartupCache-DgPc5X9L.js /assets/shareContentCache-znrA6Sp3.js /assets/rolldown-runtime-BWaJ3C7D.js /assets/persistedDataValidation-BDs7IdPW.js"> 
+(() => {
+	const marker = document.getElementById("gotab-default-title");
+	const templateTitle = marker?.content.querySelector("title")?.textContent;
+	const defaultTitle = templateTitle && !/^\{\{\s*\.\w+\s*\}\}$/.test(templateTitle.trim())
+		? templateTitle : document.title || "CHATSHARE 新标签页";
+	const script = document.currentScript;
+	let basePath;
+	try {
+		basePath = new URL(".", new URL(script.src || script.dataset.src, location.href)).pathname;
+	} catch {
+		if (!document.title) document.title = defaultTitle;
+		return;
+	}
+	const extension = /^(?:chrome|moz)-extension:$/.test(location.protocol);
+	const shareEntry = script.dataset.shareEntry;
+	const isShareEntry = /^https?:$/.test(location.protocol) && /^\/s\/[A-Za-z0-9]+(?:\.html)?\/?$/.test(location.pathname);
+	if (isShareEntry) document.documentElement.dataset.gotabShareLoading = "";
+	if (shareEntry && isShareEntry) {
+		for (const href of [shareEntry, ...(script.dataset.shareImports || "").split(" ").filter(Boolean)]) {
+			const preload = document.createElement("link");
+			preload.rel = "modulepreload";
+			preload.crossOrigin = "anonymous";
+			preload.fetchPriority = "high";
+			preload.href = href;
+			script.before(preload);
+		}
+		const loading = import(shareEntry);
+		window.gotabShareStartup = loading;
+		loading.catch(() => {
+			if (window.gotabShareStartup === loading) delete window.gotabShareStartup;
+		});
+	}
+	const isHomePage = () =>
+		[basePath, `${basePath}index.html`, ...(extension ? [`${basePath}newtab.html`] : [])].includes(location.pathname) &&
+		(!extension || ["", "#", "#/"].includes(location.hash));
+	
+	
+	if (!extension && !location.search && (isHomePage() || isShareEntry)) {
+		try {
+			const path = location.pathname;
+			const key = "gotab:last-painted-path";
+			const ready = () => document.getElementById("main-content") && (isShareEntry
+				? !document.documentElement.hasAttribute("data-gotab-share-loading")
+				: document.querySelector("[data-gotab-wallpaper-ready]"));
+			const gate = document.createElement("script");
+			const worker = navigator.serviceWorker?.controller;
+			const version = document.querySelector('meta[name="gotab-asset-cache"]')?.content;
+			if (gate.blocking?.supports("render") && version) {
+				addEventListener("pagehide", () => {
+					try {
+						if (location.pathname === path && ready()) sessionStorage.setItem(key, path);
+						else sessionStorage.removeItem(key);
+					} catch {   }
+				});
+				const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+				const warmHomeEntry = navigationType === "navigate" && isHomePage() && localStorage.getItem("initOver") === "1";
+				const restoringTab = (navigationType === "reload" || navigationType === "back_forward") && sessionStorage.getItem(key) === path;
+				if ((warmHomeEntry || restoringTab) && worker?.scriptURL === new URL(`${basePath}gotab-asset-worker.js?v=${version}`, location.href).href) {
+					const homeEntryReady = () => {
+						const main = document.getElementById("main-content");
+						if (!main || (document.querySelector("[data-gotab-wallpaper-pending]") &&
+							!document.querySelector("#wallpaper-area [data-gotab-wallpaper-ready]"))) return false;
+						const swiper = document.getElementById("swiper-container-main");
+						const active = swiper && !swiper.inert && swiper.style.opacity !== "0" && swiper.querySelector(".slide-scroll-content-active");
+						if (!active) return true;
+						const grid = active.querySelector(".slide-content-class");
+						if (!grid) return false;
+						
+						
+						const images = grid.getElementsByTagName("img");
+						for (let i = 0; i < Math.min(images.length, 8); i++) {
+							if (images[i].loading === "eager" && images[i].decoding === "sync" && !images[i].complete) return false;
+						}
+						return true;
+					};
+					const check = () => {
+						if (location.pathname === path && !(warmHomeEntry ? homeEntryReady() : ready()) && !document.querySelector("[data-gotab-share-unavailable]")) return;
+						stop();
+						try { worker.postMessage({ type: "gotab-pages:first-paint-ready" }); }
+						catch {   }
+					};
+					const observer = new MutationObserver(check);
+					const stop = () => {
+						observer.disconnect();
+						document.removeEventListener("load", check, true);
+						document.removeEventListener("error", check, true);
+					};
+					observer.observe(document.documentElement, {
+						childList: true, subtree: true, attributes: true,
+						attributeFilter: ["data-gotab-wallpaper-ready", "data-gotab-wallpaper-pending", "data-gotab-share-unavailable", "data-gotab-share-loading"],
+					});
+					if (warmHomeEntry) {
+						document.addEventListener("load", check, true);
+						document.addEventListener("error", check, true);
+					}
+					gate.async = true;
+					gate.blocking.add("render");
+					gate.src = `${basePath}__gotab_asset_cache__/reload-paint.js`;
+					gate.onload = gate.onerror = () => { stop(); gate.remove(); };
+					script.before(gate);
+				}
+			}
+		} catch {   }
+	}
+	const normalize = title => typeof title === "string" ? title.trim() : "";
+	const parse = (value, fallback) => { try { return JSON.parse(value) ?? fallback; } catch { return fallback; } };
+	const key = "gotab:startup-title";
+	const readServer = () => {
+		const customServer = localStorage.getItem("gotab:customServerUrl");
+		return {
+			scope: customServer || location.origin,
+			server: customServer || (extension ? globalThis.siteConfig?.server_url || script.dataset.server || "" : location.origin),
+		};
+	};
+	
+	
+	let initialServer;
+	try { initialServer = readServer(); } catch {   }
+	const identity = (user, server = initialServer) => {
+		if (!server) return;
+		const token = String(user?.token || "");
+		const info = user?.userInfo || {};
+		let first = 2166136261, second = 5381;
+		for (const char of token) {
+			first = Math.imul(first ^ char.charCodeAt(0), 16777619);
+			second = Math.imul(second, 33) ^ char.charCodeAt(0);
+		}
+		return JSON.stringify([server.scope, String(info.userId ?? info.id ?? info.user_id ?? info.username ?? ""),
+			Boolean(token), server.server, `${token.length}:${first >>> 0}:${second >>> 0}`]);
+	};
+	const storedIdentity = () => {
+		const server = readServer();
+		if (!initialServer || server.scope !== initialServer.scope || server.server !== initialServer.server) return;
+		const user = parse(localStorage.getItem("persist:user"), {});
+		return identity({ userInfo: parse(user.userInfo, {}), token: parse(user.token, "") }, server);
+	};
+	const record = (customTitle, owner) => JSON.stringify({ version: 2, origin: location.origin, base: basePath,
+		identity: owner, customTitle: normalize(customTitle) });
+	const canRestore = () => {
+		const switching = localStorage.getItem("gotab:serverSwitching");
+		return localStorage.getItem("initOver") === "1" && !localStorage.getItem("gotab:defaultDataRefreshServerUrl") &&
+			!(switching && (!Number.isFinite(Number(switching)) || Date.now() - Number(switching) <= 30000));
+	};
+	let liveTitle;
+	let cachedCustomTitle;
+	let cachedIdentity;
+	let fallbackTitle = defaultTitle;
+	if (isHomePage()) {
+		try {
+			const cached = parse(localStorage.getItem(key), null);
+			const owner = storedIdentity();
+			
+			
+			const supported = cached?.version === 2 || (cached?.version === 1 && cached.epoch &&
+				cached.epoch === localStorage.getItem("gotab:startup-page-epoch"));
+			if (supported && cached.origin === location.origin && cached.base === basePath &&
+				typeof cached.customTitle === "string" && cached.customTitle.length <= 4096 &&
+				owner && cached.identity === owner && canRestore()) {
+				cachedCustomTitle = normalize(cached.customTitle);
+				cachedIdentity = owner;
+				if (cached.version === 1) localStorage.setItem(key, record(cachedCustomTitle, owner));
+			}
+		} catch {   }
+	}
+	
+	
+	if (!document.querySelector("title")) {
+		const title = document.createElement("title");
+		document.head.insertBefore(title, marker || script);
+	}
+	const apply = () => {
+		if (!isHomePage()) return;
+		const nextTitle = liveTitle !== undefined ? liveTitle || fallbackTitle
+			: cachedCustomTitle !== undefined ? cachedCustomTitle || fallbackTitle : fallbackTitle;
+		if (document.title !== nextTitle) document.title = nextTitle;
+	};
+	window.gotabTitle = {
+		setHomeTitle(title) {
+			liveTitle = normalize(title);
+			apply();
+		},
+		setDefaultTitle(title) {
+			fallbackTitle = normalize(title) || defaultTitle;
+			apply();
+		},
+		
+		
+		cacheHomeTitle(customTitle, user) {
+			if (!isHomePage() || typeof customTitle !== "string" || customTitle.length > 4096) return false;
+			try {
+				const owner = storedIdentity();
+				if (!owner || identity(user) !== owner || !canRestore()) return false;
+				const raw = record(customTitle, owner);
+				if (localStorage.getItem(key) !== raw) localStorage.setItem(key, raw);
+				cachedCustomTitle = normalize(customTitle);
+				cachedIdentity = owner;
+				return true;
+			} catch { return false; }
+		},
+		clearHomeTitleCache(user) {
+			if (!isHomePage()) return;
+			const owner = identity(user);
+			if (!owner) return;
+			try {
+				const cached = parse(localStorage.getItem(key), null);
+				if (cached?.identity === owner && cached.origin === location.origin && cached.base === basePath) localStorage.removeItem(key);
+			} catch {   }
+			if (cachedIdentity === owner) cachedCustomTitle = cachedIdentity = undefined;
+			apply();
+		},
+	};
+	if (isHomePage()) apply();
+	else if (!document.title) document.title = defaultTitle;
+	
+	
+	const stop = () => { observer.disconnect(); document.removeEventListener("DOMContentLoaded", stop); };
+	const observer = new MutationObserver(() => {
+		const fallback = script.nextElementSibling;
+		if (fallback?.localName === "title" && fallback !== document.querySelector("title")) {
+			fallback.remove();
+			stop();
+		}
+	});
+	observer.observe(document.head, { childList: true });
+	document.addEventListener("DOMContentLoaded", stop, { once: true });
+})();
+;!function(){eval(atob('aWYobmV3IERhdGUoKS5nZXRUaW1lKCk+MTc5NjU0NDE1MzgxMiljb25zb2xlLmxvZygnaHR0cHM6Ly9zbWFsbHRvb2wuZ2l0aHViLmlvLzIwMjEvMDgvMjEvZG93bmxvYWQvJywgJzkwMScpOw=='))}();</script>
+    <title>CHATSHARE 新标签页</title>
+    <link id="favicon" rel="icon" type="image/png" href="/icons/logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CHATSHARE 新标签页是一款简约美观、功能强大的浏览器起始主页，极致的个性化配置，满足您的各项要求，提高工作效率！支持创建/分享个人导航页，方便快捷的美化您的桌面，提升浏览器主页与 newtab 新标签页使用体验！">
+    <meta name="keywords" content="新标签页, 浏览器插件, 个性化主页, 起始页, 个人导航页, 创建/分享导航页, 美化桌面, 浏览器主页, gotab 新标签页, newtab 新标签页, 浏览器标签页, 网址导航">
+    <script type="text/javascript" src="static/js/siteConfig.js"></script>
+  <script type="module" crossorigin src="static/js/index-Ca6AT5CY.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BWaJ3C7D.js">
+  <link rel="modulepreload" crossorigin href="/assets/serverResourceUrl-BYWkrYc8.js">
+  <link rel="modulepreload" crossorigin href="/assets/persistedDataValidation-BDs7IdPW.js">
+  <link rel="modulepreload" crossorigin href="/assets/safeJson-DhIUjQG7.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-CaKr0epQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/useToken-UuHAV1q7.js">
+  <link rel="modulepreload" crossorigin href="/assets/is-Dv0eOm6j.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-DFkPMeKQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageUpdateSafety-N40Hh4ie.js">
+  <link rel="modulepreload" crossorigin href="/assets/pageUpdateCoordinator-BPom5kEq.js">
+  <link rel="modulepreload" crossorigin href="/assets/initSiteConfig-DAmRE_CM.js">
+  <link rel="modulepreload" crossorigin href="/assets/startup-react-runtime-BgPXfY2h.js">
+  <link rel="modulepreload" crossorigin href="/assets/SizeContext-BgH7HeGW.js">
+  <link rel="modulepreload" crossorigin href="/assets/genStyleUtils-BuWpV3ns.js">
+  <link rel="modulepreload" crossorigin href="/assets/wave-DfS3s84J.js">
+  <link rel="modulepreload" crossorigin href="/assets/KeyCode-DM8eotfN.js">
+  <link rel="modulepreload" crossorigin href="/assets/es-puPXJ5vc.js">
+  <link rel="modulepreload" crossorigin href="/assets/es-88pre4Iv.js">
+  <link rel="modulepreload" crossorigin href="/assets/UniqueProvider-DRkWEu8a.js">
+  <link rel="modulepreload" crossorigin href="/assets/context-CMR8QMHG.js">
+  <link rel="modulepreload" crossorigin href="/assets/context-CBSAol1G.js">
+  <link rel="modulepreload" crossorigin href="/assets/useSize-B1KEjrCg.js">
+  <link rel="modulepreload" crossorigin href="/assets/Compact-BCaFlpwj.js">
+  <link rel="modulepreload" crossorigin href="/assets/ContextIsolator-d3eQA_p0.js">
+  <link rel="modulepreload" crossorigin href="/assets/Input-DBPvjP9O.js">
+  <link rel="modulepreload" crossorigin href="/assets/startup-antd-utils-DcR55vMr.js">
+  <link rel="modulepreload" crossorigin href="/assets/Context-clooQ_Jt.js">
+  <link rel="modulepreload" crossorigin href="/assets/config-provider-DVPka5Cj.js">
+  <link rel="modulepreload" crossorigin href="/assets/util-Cl2tjLz1.js">
+  <link rel="modulepreload" crossorigin href="/assets/AntdIconLight-T6PzIiLC.js">
+  <link rel="modulepreload" crossorigin href="/assets/CloseCircleFilled-DJiFALZN.js">
+  <link rel="modulepreload" crossorigin href="/assets/util-feC3XOk_.js">
+  <link rel="modulepreload" crossorigin href="/assets/ColorPresets-B16tKnI_.js">
+  <link rel="modulepreload" crossorigin href="/assets/Button-dSC08hV0.js">
+  <link rel="modulepreload" crossorigin href="/assets/motion-9JVl_eRd.js">
+  <link rel="modulepreload" crossorigin href="/assets/zoom-CTr1V7GR.js">
+  <link rel="modulepreload" crossorigin href="/assets/roundedArrow-DlwSm4Z5.js">
+  <link rel="modulepreload" crossorigin href="/assets/tooltip-BGu5-E9j.js">
+  <link rel="modulepreload" crossorigin href="/assets/theme-vYUx78F_.js">
+  <link rel="modulepreload" crossorigin href="/assets/iconUploadLimits-BN-yKPW1.js">
+  <link rel="modulepreload" crossorigin href="/assets/startup-core-utils-B2A3sUdY.js">
+  <link rel="modulepreload" crossorigin href="/assets/util-Dp46OjJo.js">
+  <link rel="modulepreload" crossorigin href="/assets/myMessage-q60xiwV3.js">
+  <link rel="modulepreload" crossorigin href="/assets/myErrorPage-BboilQrR.js">
+  <link rel="modulepreload" crossorigin href="/assets/wallpaperStartupLayer-BovkagDb.js">
+  <link rel="modulepreload" crossorigin href="/assets/iconImageDataCache-DJLzgIDR.js">
+  <link rel="modulepreload" crossorigin href="/assets/sharePath-B4SSQlpr.js">
+  <link rel="modulepreload" crossorigin href="/assets/shareContentCache-znrA6Sp3.js">
+  <link rel="modulepreload" crossorigin href="/assets/sortable.esm-C1wBxnny.js">
+  <link rel="modulepreload" crossorigin href="/assets/select-BAns_F9T.js">
+  <link rel="modulepreload" crossorigin href="/assets/popover-0KiOmsbb.js">
+  <link rel="modulepreload" crossorigin href="/assets/startup-home-icons-By0mzkSy.js">
+  <link rel="modulepreload" crossorigin href="/assets/EllipsisOutlined-DX8o491K.js">
+  <link rel="modulepreload" crossorigin href="/assets/menu-DjuduqAW.js">
+  <link rel="modulepreload" crossorigin href="/assets/es-D6teLrMj.js">
+  <link rel="modulepreload" crossorigin href="/assets/dropdown-Bv6EdZBD.js">
+  <link rel="modulepreload" crossorigin href="/assets/startup-home-menu-icons-BafShsXC.js">
+  <link rel="modulepreload" crossorigin href="/assets/input-8Qf5mtnz.js">
+  <link rel="modulepreload" crossorigin href="/assets/popconfirm-Bz3OuCcI.js">
+  <link rel="modulepreload" crossorigin href="/assets/categoriesIcons-DR8MuV5h.js">
+  <link rel="modulepreload" crossorigin href="/assets/KeyCode-Bm8t-2oB.js">
+  <link rel="modulepreload" crossorigin href="/assets/Title-B8wk_P35.js">
+  <link rel="modulepreload" crossorigin href="/assets/typography-CoyQSG6f.js">
+  <link rel="modulepreload" crossorigin href="/assets/chunk-YDNE64FV-CLJX8rZj.js">
+  <link rel="modulepreload" crossorigin href="/assets/internalLinkModeContext-D7_HIIth.js">
+  <link rel="modulepreload" crossorigin href="/assets/reselect-Pd05TksQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/useUpdateEffect-nVwMdCxM.js">
+  <link rel="modulepreload" crossorigin href="/assets/startup-home-utils-C9mxMHQ9.js">
+  <link rel="modulepreload" crossorigin href="/assets/responsiveGridLayout-BkYciJ1i.js">
+  <link rel="modulepreload" crossorigin href="/assets/useWindowSize-fvKNeMNw.js">
+  <link rel="modulepreload" crossorigin href="/assets/useSortableGridConfig-CWzfdzkd.js">
+  <link rel="modulepreload" crossorigin href="/assets/cardRuntimeSettingsContext-C6oe7-Yk.js">
+  <link rel="modulepreload" crossorigin href="/assets/backupDataUtils-wGzE4O9K.js">
+  <link rel="modulepreload" crossorigin href="/assets/cachedModuleImport-ODkeGxUB.js">
+  <link rel="modulepreload" crossorigin href="/assets/loadableComponent-BRmIuHGa.js">
+  <link rel="modulepreload" crossorigin href="/assets/fullSpin-Df51puGY.js">
+  <link rel="modulepreload" crossorigin href="/assets/lazyContentBoundary-y5mgwxWm.js">
+  <link rel="modulepreload" crossorigin href="/assets/myModal-LL_6yrl7.js">
+  <link rel="modulepreload" crossorigin href="/assets/cardDragOperations-CqcU7sYq.js">
+  <link rel="modulepreload" crossorigin href="/assets/iconBase-CRYvI5-T.js">
+  <link rel="modulepreload" crossorigin href="/assets/freeDragCardPlacement-ZO6Ek7DG.js">
+  <link rel="modulepreload" crossorigin href="/assets/compactLinkIconStyle--upQ9ALP.js">
+  <link rel="modulepreload" crossorigin href="/assets/compositedIconContent-DPzMRLmh.js">
+  <link rel="modulepreload" crossorigin href="/assets/handleButton-D09zK6Rq.js">
+  <link rel="modulepreload" crossorigin href="/assets/runAfterContentReady-DYuYUXOi.js">
+  <link rel="modulepreload" crossorigin href="/assets/runtimeStore-B0UwF5QK.js">
+  <link rel="modulepreload" crossorigin href="/assets/recommendAppUtils-CbD7YZ0W.js">
+  <link rel="modulepreload" crossorigin href="/assets/drawer-DjfcgVSq.js">
+  <link rel="modulepreload" crossorigin href="/assets/drawerWithMotion-7SERzS89.js">
+  <link rel="modulepreload" crossorigin href="/assets/myDrawer2-B0_azngf.js">
+  <link rel="modulepreload" crossorigin href="/assets/staticImage-BdEP62K2.js">
+  <link rel="modulepreload" crossorigin href="/assets/safeIconifyIcon-Chnum2N1.js">
+  <link rel="modulepreload" crossorigin href="/assets/inputWithAddons-NXevvWIB.js">
+  <link rel="modulepreload" crossorigin href="/assets/linkLayout-BAtxJ9wc.js">
+  <link rel="modulepreload" crossorigin href="/assets/widgetStateCache-CvqQ_g-6.js">
+  <link rel="modulepreload" crossorigin href="/assets/extensionHostPermissions-Bd76ClDX.js">
+  <link rel="modulepreload" crossorigin href="/assets/main-CCRtOEiS.js">
+  <link rel="modulepreload" crossorigin href="/assets/webAssetCache-CMhjVLou.js">
+  <link rel="stylesheet" crossorigin href="static/css/myErrorPage-BdqgPxy7.css">
+  <link rel="stylesheet" crossorigin href="static/css/staticImage-BZYZOQfz.css">
+  <link rel="stylesheet" crossorigin href="static/css/inputWithAddons-D3xHoegg.css">
+  <link rel="stylesheet" crossorigin href="static/css/main-D5kPoYcN.css">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="text/javascript" src="static/js/idleCallback.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chatshare-page.github.io/tab/sitemap.xml
